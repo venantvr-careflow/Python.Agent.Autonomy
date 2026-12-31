@@ -63,7 +63,7 @@ Python 3.10 or later, standard library only. `pytest` is only used for the tests
 
 ---
 
-← [Episode 2: The talkative directory](https://github.com/venantvr/Python.MCP.Guard) · [Episode 4: 11 p.m., the emergency service calls back](https://github.com/venantvr/Python.HDS.BreakGlass) →
+← [Episode 2: The talkative directory](https://github.com/venantvr-careflow/Python.MCP.Guard) · [Episode 4: 11 p.m., the emergency service calls back](https://github.com/venantvr-careflow/Python.HDS.BreakGlass) →
 
 Companion project of the book *Le DDD à l'heure des LLM* (“DDD in the age of LLMs”, in French). CareFlow and its patients are fictional. This code is for teaching: it is neither a medical device nor a production-ready product.
 
