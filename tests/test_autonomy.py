@@ -224,3 +224,13 @@ def test_different_seeds_select_different_samples():
 def test_invalid_configuration_is_rejected(build):
     with pytest.raises(ValueError):
         build()
+
+
+def test_second_incident_does_not_erase_the_first_from_the_evidence():
+    breaker = AutonomyCircuitBreaker("model-a", 2, approvers={"louis": "physician"})
+    breaker.on_model_version_change("model-b")
+    for _ in range(4):
+        breaker.record_outcome(rejected=True)
+    cleared = breaker.reset("louis").cleared_reason
+    assert "model-a -> model-b" in cleared
+    assert cleared.count("consecutive rejections") == 1

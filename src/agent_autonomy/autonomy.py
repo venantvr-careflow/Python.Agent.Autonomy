@@ -78,8 +78,10 @@ class AutonomyCircuitBreaker:
         """Watches both a streak of rejections and their rate over recent outcomes."""
         self._recent_outcomes.append(rejected)
         self._consecutive_rejections = self._consecutive_rejections + 1 if rejected else 0
-        if self._consecutive_rejections >= self._failure_threshold:
+        if self._consecutive_rejections == self._failure_threshold:
             self._degrade(f"{self._consecutive_rejections} consecutive rejections")
+            return
+        if self.degraded:
             return
         window = self._recent_outcomes
         if len(window) == window.maxlen and sum(window) / len(window) >= self._max_rejection_rate:
@@ -113,8 +115,10 @@ class AutonomyCircuitBreaker:
         return record
 
     def _degrade(self, reason: str) -> None:
+        """Keeps every incident: whoever restores autonomy must see all they are clearing."""
+        known = self.degradation_reason
         self.degraded = True
-        self.degradation_reason = reason
+        self.degradation_reason = f"{known}; {reason}" if known else reason
 
 
 @dataclass(frozen=True)
